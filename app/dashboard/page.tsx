@@ -4,11 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 
 const tools = [
-    {
-  name: "Rotate PDF",
-  href: "/pdf/rotate",
-  description: "Rotate all pages in a PDF.",
-},
+  {
+    name: "Rotate PDF",
+    href: "/pdf/rotate",
+    description: "Rotate all pages in a PDF.",
+  },
   {
     name: "Merge PDF",
     href: "/pdf/merge",
@@ -23,6 +23,11 @@ const tools = [
     name: "Compress PDF",
     href: "/pdf/compress",
     description: "Reduce PDF file size.",
+  },
+  {
+    name: "Delete PDF Pages",
+    href: "/pdf/delete-pages",
+    description: "Remove unwanted pages from a PDF.",
   },
   {
     name: "Image to PDF",

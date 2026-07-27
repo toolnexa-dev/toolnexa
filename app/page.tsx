@@ -1,20 +1,22 @@
-import Navbar from "../components/Navbar";
-import Hero from "../components/Hero";
-import SearchBar from "../components/SearchBar";
-import Stats from "../components/Stats";
-import Features from "../components/Features";
-import FeaturedTools from "../components/FeaturedTools";
-import Footer from "../components/Footer";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import SearchBar from "@/components/SearchBar";
+import CategoryGrid from "@/components/CategoryGrid";
+import PopularTools from "@/components/PopularTools";
+import Stats from "@/components/Stats";
+import CTA from "@/components/CTA";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gray-950 text-white">
+    <main className="min-h-screen bg-slate-950 text-white">
       <Navbar />
       <Hero />
       <SearchBar />
+      <CategoryGrid />
+      <PopularTools />
       <Stats />
-      <Features />
-      <FeaturedTools />
+      <CTA />
       <Footer />
     </main>
   );

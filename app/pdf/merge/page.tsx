@@ -5,102 +5,120 @@ import { PDFDocument } from "pdf-lib";
 
 export default function MergePDFPage() {
   const [files, setFiles] = useState<File[]>([]);
+  const [loading, setLoading] = useState(false);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      setFiles(Array.from(e.target.files));
-    }
-  };
+  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    if (!e.target.files) return;
 
-  const handleMerge = async () => {
+    setFiles(Array.from(e.target.files));
+  }
+
+  async function handleMerge() {
     if (files.length < 2) {
       alert("Please select at least 2 PDF files.");
       return;
     }
 
     try {
+      setLoading(true);
+
       const mergedPdf = await PDFDocument.create();
 
       for (const file of files) {
         const bytes = await file.arrayBuffer();
+
         const pdf = await PDFDocument.load(bytes);
 
-        const copiedPages = await mergedPdf.copyPages(
+        const pages = await mergedPdf.copyPages(
           pdf,
           pdf.getPageIndices()
         );
 
-        copiedPages.forEach((page) => {
-          mergedPdf.addPage(page);
-        });
+        pages.forEach((page) => mergedPdf.addPage(page));
       }
 
-      const mergedPdfBytes = await mergedPdf.save();
+      const pdfBytes = await mergedPdf.save();
 
-      const blob = new Blob([mergedPdfBytes], {
-        type: "application/pdf",
-      });
+      const blob = new Blob(
+        [pdfBytes.buffer as ArrayBuffer],
+        {
+          type: "application/pdf",
+        }
+      );
 
       const url = URL.createObjectURL(blob);
 
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "merged.pdf";
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "merged.pdf";
 
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      document.body.appendChild(a);
+      a.click();
 
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error(error);
-      alert("Error while merging PDFs.");
+
+      alert("PDF merged successfully!");
+
+    } catch (err) {
+      console.error(err);
+      alert("Failed to merge PDF.");
+    } finally {
+      setLoading(false);
     }
-  };
+  }
 
   return (
-    <main className="min-h-screen bg-gray-950 px-6 py-20 text-white">
-      <div className="mx-auto max-w-4xl">
-        <h1 className="text-5xl font-bold">
-          Merge <span className="text-cyan-400">PDF</span>
+    <main className="min-h-screen bg-slate-950 text-white px-6 py-20">
+      <div className="mx-auto max-w-3xl">
+
+        <h1 className="text-4xl font-bold">
+          Merge PDF
         </h1>
 
-        <p className="mt-4 text-gray-400">
-          Select two or more PDF files to merge.
+        <p className="mt-3 text-gray-400">
+          Combine multiple PDF files into one document.
         </p>
 
-        <div className="mt-10 rounded-2xl border-2 border-dashed border-cyan-500 p-10 text-center">
+        <div className="mt-10 rounded-2xl border-2 border-dashed border-cyan-500 p-10">
+
           <input
             type="file"
-            accept=".pdf"
+            accept="application/pdf"
             multiple
             onChange={handleFileChange}
-            className="mb-6 block mx-auto"
+            className="block w-full"
           />
 
-          <h2 className="text-xl font-semibold mb-4">
-            Selected Files
-          </h2>
+          {files.length > 0 && (
+            <div className="mt-8">
+              <h2 className="mb-3 font-semibold">
+                Selected Files
+              </h2>
 
-          {files.length === 0 ? (
-            <p className="text-gray-400">No PDF selected.</p>
-          ) : (
-            <ul className="mb-6 space-y-2">
-              {files.map((file, index) => (
-                <li key={index} className="text-cyan-400">
-                  {file.name}
-                </li>
-              ))}
-            </ul>
+              <ul className="space-y-2">
+                {files.map((file, index) => (
+                  <li
+                    key={index}
+                    className="rounded-lg bg-slate-800 p-3"
+                  >
+                    {file.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
 
           <button
             onClick={handleMerge}
-            className="rounded-xl bg-cyan-500 px-8 py-3 font-bold hover:bg-cyan-600 transition"
+            disabled={loading}
+            className="mt-8 rounded-xl bg-cyan-500 px-8 py-3 font-bold text-black hover:bg-cyan-400 disabled:opacity-50"
           >
-            Merge PDF
+            {loading ? "Merging..." : "Merge PDF"}
           </button>
+
         </div>
+
       </div>
     </main>
   );
