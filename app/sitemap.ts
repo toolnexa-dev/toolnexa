@@ -1,43 +1,25 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://toolnexa.com";
-
   return [
     {
-      url: baseUrl,
+      url: "https://toolnexa-kappa.vercel.app",
       lastModified: new Date(),
     },
     {
-      url: `${baseUrl}/about`,
+      url: "https://toolnexa-kappa.vercel.app/about",
       lastModified: new Date(),
     },
     {
-      url: `${baseUrl}/contact`,
+      url: "https://toolnexa-kappa.vercel.app/contact",
       lastModified: new Date(),
     },
     {
-      url: `${baseUrl}/privacy`,
+      url: "https://toolnexa-kappa.vercel.app/privacy",
       lastModified: new Date(),
     },
     {
-      url: `${baseUrl}/terms`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/pdf`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/image`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/text`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/developer`,
+      url: "https://toolnexa-kappa.vercel.app/terms",
       lastModified: new Date(),
     },
   ];
